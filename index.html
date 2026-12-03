@@ -3,156 +3,265 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>가상 시민 10명 추천 과정 · 대전 중구 청년 심리상담</title>
+<title>청년 쉼표 라운지 — 기획 · 10명 반응 · 대응 · 재조사</title>
 <style>
-  :root{--bg:#f7f6f2;--ink:#1f2328;--muted:#5b616b;--line:#dcd9d0;--accent:#2f6f5e;--accent2:#b5562f;--card:#fff}
+  :root{--bg:#f7f6f2;--ink:#1f2328;--muted:#5b616b;--line:#dcd9d0;--accent:#2f6f5e;--accent2:#b5562f;--soft:#e7efe9;--card:#fff}
   *{box-sizing:border-box}
   html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif}
   .deck{height:100%;display:flex;align-items:center;justify-content:center}
-  section{display:none;width:min(1100px,94vw);min-height:min(640px,86vh);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:48px 56px;position:relative}
+  section{display:none;width:min(1120px,95vw);min-height:min(660px,88vh);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:40px 52px 56px;position:relative}
   section.on{display:block}
-  .step{color:var(--accent);font-weight:700;letter-spacing:.04em;font-size:15px;margin-bottom:6px}
-  h1{font-size:40px;margin:0 0 14px;line-height:1.25}
-  h2{font-size:30px;margin:0 0 22px}
-  p,li{font-size:19px;line-height:1.65}
+  .step{color:var(--accent);font-weight:700;letter-spacing:.04em;font-size:14px;margin-bottom:6px}
+  h1{font-size:38px;margin:0 0 14px;line-height:1.3}
+  h2{font-size:27px;margin:0 0 18px;line-height:1.35}
+  p,li{font-size:17.5px;line-height:1.6}
   .muted{color:var(--muted)}
-  .grid{display:grid;gap:16px}
-  .g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}
-  .box{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:#fbfaf7}
-  .box b{display:block;font-size:17px;margin-bottom:4px}
-  .box span{font-size:16px;color:var(--muted);line-height:1.5}
-  .big{font-size:44px;font-weight:800;color:var(--accent)}
-  .funnel div{border-radius:8px;color:#fff;padding:12px 18px;margin:8px auto;font-size:18px;display:flex;justify-content:space-between}
+  .grid{display:grid;gap:12px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+  .box{border:1px solid var(--line);border-radius:10px;padding:13px 16px;background:#fbfaf7}
+  .box b{display:block;font-size:16px;margin-bottom:3px}
+  .box span{font-size:15px;color:var(--muted);line-height:1.5}
+  .big{font-size:40px;font-weight:800;color:var(--accent);line-height:1.1}
+  .funnel div{border-radius:8px;color:#fff;padding:10px 16px;margin:7px auto;font-size:16.5px;display:flex;justify-content:space-between}
   .prob{border-left:5px solid var(--accent2)}.fix{border-left:5px solid var(--accent)}
-  table{width:100%;border-collapse:collapse;font-size:15.5px}
-  th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+  table{width:100%;border-collapse:collapse;font-size:14.5px}
+  th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
   th{color:var(--muted);font-weight:600}
   code{background:#efede6;padding:1px 6px;border-radius:4px;font-size:.9em}
-  .nav{position:fixed;bottom:16px;right:20px;font-size:14px;color:var(--muted);display:flex;gap:8px;align-items:center}
+  .tag{display:inline-block;font-size:12.5px;font-weight:700;border-radius:20px;padding:2px 9px;white-space:nowrap}
+  .ok{background:#dcebe3;color:#1f5a49}.mid{background:#f3e6c9;color:#7a5410}.no{background:#f3d9cf;color:#8a3517}
+  .quote{font-size:15px;line-height:1.55;border-left:3px solid var(--line);padding:2px 0 2px 12px;margin:6px 0;color:#333}
+  .quote small{color:var(--muted)}
+  .bar{display:grid;grid-template-columns:80px 1fr 42px;align-items:center;gap:8px;font-size:14.5px;margin:5px 0}
+  .track{position:relative;height:20px;background:#f0eee8;border-radius:4px}
+  .b1{position:absolute;left:0;top:0;height:20px;background:#c9c4b8;border-radius:4px}
+  .b2{position:absolute;left:0;top:5px;height:10px;background:var(--accent);border-radius:3px}
+  .count{font-weight:800;color:var(--accent2);font-size:20px;margin-right:6px}
+  .warn{font-size:13px;color:var(--muted);margin-top:10px}
+  .nav{position:fixed;bottom:14px;right:18px;font-size:14px;color:var(--muted);display:flex;gap:8px;align-items:center}
   .nav button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;font-size:15px;cursor:pointer}
-  .foot{position:absolute;bottom:18px;left:56px;font-size:13px;color:var(--muted)}
+  .foot{position:absolute;bottom:16px;left:52px;font-size:12.5px;color:var(--muted)}
   @media print{section{display:block;page-break-after:always}.nav{display:none}}
 </style>
 </head>
 <body>
 <div class="deck">
 
+<!-- 1 표지 -->
 <section class="on">
-  <div class="step">AI 클로드 프로 4회차 과제</div>
-  <h1>심리상담이 필요한<br>대전 중구 청년 가상 시민 10명,<br>어떻게 골랐나</h1>
-  <p class="muted">결과보다 <b>과정</b>을 보여드려요: 데이터 파악 → 걸러내기 → 점수 매기기 → 문제 발견과 대응 → 겹침 없애기 → 서브에이전트 설계</p>
-  <p class="muted">자료: NVIDIA Nemotron-Personas-Korea (CC BY 4.0) · 모든 인물은 AI가 만든 <b>가상 인물</b>이에요.</p>
+  <div class="step">청년모아 청년 AI 교육 · 4일차 1차 실습 · 청년공간 활성화</div>
+  <h1>대전 중구 「청년 쉼표 라운지」<br>마음이 지친 청년 10명에게 묻고, 고치고, 다시 물었습니다</h1>
+  <p>기획 → <b>10명 고르기</b> → 반응 조사 → 대응 → 고친 기획 → <b>같은 10명에게 재조사</b></p>
+  <div class="grid g3" style="margin-top:22px">
+    <div class="box"><div class="big">903 → 10</div><span>대전 중구 19~34세 가상 청년 중 심리상담이 필요해 보이는 10명</span></div>
+    <div class="box"><div class="big">20번</div><span>서브에이전트 인터뷰 (10명 × 기획안 2번)</span></div>
+    <div class="box"><div class="big">1.9 → 3.4</div><span>참여 의향 평균 (5점 만점)</span></div>
+  </div>
+  <p class="warn">⚠ 10명은 NVIDIA Nemotron-Personas-Korea(CC BY 4.0)의 AI 가상 인물이고, 반응은 AI가 지어낸 <b>가설</b>이에요. 실제 청년의 의견이 아니에요. · 2026. 12. 3.(목) · 윤팀장</p>
   <div class="foot">← → 키 또는 아래 버튼으로 넘겨 보세요</div>
 </section>
 
+<!-- 2 전체 흐름 -->
 <section>
-  <div class="step">0단계 · 무엇을 해야 하나</div>
-  <h2>강사님이 주신 조건 5가지</h2>
-  <div class="grid g2">
-    <div class="box"><b>① 지역</b><span>대전광역시 중구에 사는 사람</span></div>
-    <div class="box"><b>② 나이</b><span>청년: 19세 이상 ~ 39세 이하</span></div>
-    <div class="box"><b>③ 성별</b><span>남자 5명 · 여자 5명 (같은 비율)</span></div>
-    <div class="box"><b>④ 대상</b><span>심리상담이 필요해 보이는 청년 위주</span></div>
-    <div class="box" style="grid-column:1/3"><b>⑤ 쓰임</b><span>10명 각각을 서브에이전트(따로 일하는 AI 도우미)로 써서 기획안을 평가 → <b>서로 맥락이 겹치지 않게</b></span></div>
-  </div>
-</section>
-
-<section>
-  <div class="step">1단계 · 데이터 파악</div>
-  <h2>먼저 자료가 어떻게 생겼는지 봤어요</h2>
+  <div class="step">전체 흐름</div>
+  <h2>결과보다 과정을 보여 드려요</h2>
   <div class="grid g3">
-    <div class="box"><div class="big">100만</div><span>명의 한국인 가상 인물</span></div>
-    <div class="box"><div class="big">26</div><span>개 항목 (나이, 성별, 지역, 직업, 가족, 성격·고민 이야기 등)</span></div>
-    <div class="box"><div class="big">252</div><span>개 시·군·구 (형식: <code>대전-중구</code>)</span></div>
+    <div class="box"><b>① 기획 v1</b><span>청년공간을 마음 건강 라운지로 (평일 낮, 신청서, 8주 집단)</span></div>
+    <div class="box"><b>② 10명 고르기</b><span>100만 명 → 903명 → 10명. 점수 매기기, 쏠림 발견, 겹침 없애기</span></div>
+    <div class="box"><b>③ 반응 조사</b><span>1명 = 서브에이전트 1개. 자기 카드와 기획안만 읽고 따로 답함</span></div>
+    <div class="box"><b>④ 대응</b><span>반응마다 받아들임 · 보완 · 받아들이지 않음(이유)으로 나눔</span></div>
+    <div class="box"><b>⑤ 고친 기획 v2</b><span>「청년 쉼표 라운지」: 저녁·토요일, 닉네임 신청, 1회 모임</span></div>
+    <div class="box" style="border-color:var(--accent)"><b>⑥ 재조사 ⭐</b><span>같은 10명에게 v2를 다시 보여 주고 점수 전후 비교 + 남은 걱정 확인</span></div>
   </div>
-  <p>알게 된 점: 지역·나이·성별은 <b>칸으로 딱 나뉘어</b> 있어 바로 걸러낼 수 있지만, “심리상담이 필요한지”는 <b>칸이 없고 글(이야기) 속에만</b> 있어요. → 따로 찾는 방법이 필요했어요.</p>
+  <p class="muted" style="margin-top:16px">재조사까지 한 이유: 고쳤다고 끝이 아니라, <b>고친 게 정말 통했는지</b> 확인하고 싶었어요.</p>
 </section>
 
+<!-- 3 기획 v1 -->
 <section>
-  <div class="step">2단계 · 조건으로 걸러내기</div>
-  <h2>100만 명 → 1,168명</h2>
-  <div class="funnel">
-    <div style="width:100%;background:#7a8b85"><span>전체 가상 인물</span><span>1,000,000명</span></div>
-    <div style="width:80%;background:#5b7f74"><span>지역 = 대전-중구 · 나이 19~39세</span><span>1,168명</span></div>
-    <div style="width:60%;background:#2f6f5e"><span>남자 602 · 여자 566</span><span>성비 거의 같음</span></div>
-  </div>
-  <p class="muted">방법: Hugging Face 데이터 검색 기능(<code>scripts/fetch.py</code>)으로 조건에 맞는 사람만 받아왔어요.</p>
-  <div class="box prob"><b>⚠ 처음 부딪힌 문제</b><span>한글 지역 이름으로 검색하니 결과가 0명! → 원인: 명령창에서 한글이 깨져서 전달됨. <b>대응:</b> 파이썬으로 주소를 제대로 바꿔 보내니 해결.</span></div>
-</section>
-
-<section>
-  <div class="step">3단계 · 심리상담 필요 신호 점수</div>
-  <h2>이야기 속 ‘마음 신호’ 단어를 세었어요</h2>
-  <p>인물 소개 글 전체에서 아래 단어가 몇 번 나오는지 세어 <b>점수</b>를 매겼어요.</p>
-  <div class="box"><span>불안 · 우울 · 외로움 · 고립 · 스트레스 · 번아웃 · 지침 · 위축 · 자존감 · 걱정 · 압박 · 막막 · 좌절 · 혼자 · 무기력 · 예민 · 소진 · 눈치 · 답답 · 초조 · 부담 · 두려움 · 방황 · 공허 · 상실 · 갈등 · 취업 준비 · 공백 (29개)</span></div>
-  <div class="grid g3" style="margin-top:16px">
-    <div class="box"><div class="big">707</div><span>명이 3점 이상</span></div>
-    <div class="box"><div class="big">15</div><span>점이 최고 점수</span></div>
-    <div class="box"><div class="big">40</div><span>명을 1차 후보로 읽어 봄</span></div>
-  </div>
-</section>
-
-<section>
-  <div class="step">4단계 · 평가 → 문제 발견 → 대응</div>
-  <h2>점수 순서대로만 뽑으면 생기는 문제</h2>
+  <div class="step">① 기획 v1</div>
+  <h2>처음 기획안: 청년공간 속 「마음 건강 라운지」</h2>
   <div class="grid g2">
-    <div class="box prob"><b>문제 1 · 한쪽으로 쏠림</b><span>상위 10명 중 여자 7명, 대부분 ‘20대 초반 무직 취업준비생’</span></div>
-    <div class="box fix"><b>대응 1 · 성별 따로 뽑기</b><span>남자 후보, 여자 후보를 따로 줄 세운 뒤 각각 5명씩</span></div>
-    <div class="box prob"><b>문제 2 · 비슷한 사람끼리 겹침</b><span>뷰티 전공 20대 여성 구직자가 3명 → 의견도 비슷하게 나올 것</span></div>
-    <div class="box fix"><b>대응 2 · ‘상황 묶음’으로 나누기</b><span>같은 상황 묶음에서는 점수가 높아도 <b>1명만</b></span></div>
-    <div class="box prob"><b>문제 3 · 단어 세기의 한계</b><span>단어가 많다고 꼭 상담이 필요한 건 아님 (예: 느긋한 성격인데 ‘취업 준비’만 많이 나옴)</span></div>
-    <div class="box fix"><b>대응 3 · 직접 읽고 확인</b><span>후보 40명의 소개 글을 읽고 실제로 마음의 어려움이 드러나는 사람만 남김</span></div>
+    <div class="box"><b>무엇을</b><span>청년공간 한쪽을 마음 건강 라운지로. 쉬다가 필요하면 심리상담까지 이어지게</span></div>
+    <div class="box"><b>누구를 위해</b><span>대전 중구 19~34세 중 스트레스·불안·외로움·무기력을 겪지만 상담소 문을 두드리기 어려운 청년</span></div>
+    <div class="box" style="grid-column:1/3"><b>어떻게 (3개월 시범, 평일 10~18시)</b><span>① 입구에서 태블릿 스트레스 자가진단 10문항 ② 1:1 상담 주 2회(화·목 오후), 신청서에 이름·연락처·고민 내용 ③ 8주 집단 프로그램(8~12명, 자기소개·경험 나누기) ④ 쉼 공간, 차·간식 ⑤ 홍보: 구청 누리집, 인스타그램</span></div>
+    <div class="box" style="grid-column:1/3"><b>어떻게 확인할지</b><span>월 이용자 150명 · 상담 연계 30건 · 만족도 4.0점</span></div>
   </div>
 </section>
 
+<!-- 4 데이터 & 걸러내기 -->
 <section>
-  <div class="step">5단계 · 겹치지 않게 (개선책)</div>
-  <h2>10명이 10개의 다른 상황을 대표하도록</h2>
-  <p class="muted">두 가지 기준으로 칸을 나눴어요: <b>일 상태</b>(일하는 중 / 준비 중) × <b>삶의 단계</b>(10대 끝 ~ 30대 후반, 육아 여부)</p>
-  <table>
-    <tr><th></th><th>여자</th><th>남자</th></tr>
-    <tr><td><b>일하는 중</b></td><td>돌봄 직종 소진 (27) · 감정노동 고립 (28) · 한부모 가장 (36)</td><td>저학력 현장 노동 (24)</td></tr>
-    <tr><td><b>준비 중</b></td><td>첫 사회 진입 두려움 (23) · 어린 엄마 육아 우울 (23)</td><td>10대 끝 진로 막막 (19) · 시험 수험생 무기력 (22) · 장기 취준 위축 (29) · 30대 후반 재취업 불안 (38)</td></tr>
-  </table>
-  <p>나이도 <b>19 · 22 · 23 · 23 · 24 · 27 · 28 · 29 · 36 · 38세</b>로 고르게 퍼졌어요.</p>
+  <div class="step">② 10명 고르기 · 1~2단계</div>
+  <h2>자료를 먼저 파악하고, 조건으로 걸러냈어요</h2>
+  <div class="funnel">
+    <div style="width:100%;background:#7a8b85"><span>전체 가상 인물 (26개 항목: 나이·성별·지역·직업·가족·성격과 고민 이야기)</span><span>1,000,000명</span></div>
+    <div style="width:82%;background:#5b7f74"><span>지역 = <code style="background:none;color:#fff">대전-중구</code>, 19~39세 (처음 받은 지시)</span><span>1,168명</span></div>
+    <div style="width:64%;background:#2f6f5e"><span>19~34세 (청년기본법 기준) · 남 464 · 여 439</span><span>903명</span></div>
+  </div>
+  <div class="grid g2" style="margin-top:12px">
+    <div class="box prob"><b>⚠ 문제 1 · 검색 결과 0명</b><span>한글 지역 이름이 명령창에서 깨져서 전달됨 → <b>대응:</b> 파이썬으로 주소를 제대로 바꿔 보내 해결</span></div>
+    <div class="box prob"><b>⚠ 문제 2 · 나이 기준이 달랐음</b><span>처음엔 39세까지로 뽑았는데, 과제 기준은 34세 → <b>대응:</b> 36세·38세 2명을 같은 관점의 34세 이하로 교체</span></div>
+  </div>
 </section>
 
+<!-- 5 점수 & 쏠림 -->
 <section>
-  <div class="step">결과</div>
-  <h2>추천한 가상 시민 10명</h2>
+  <div class="step">② 10명 고르기 · 3~4단계</div>
+  <h2>“심리상담이 필요한지”는 칸이 없어서, 글 속 신호를 셌어요</h2>
+  <div class="box"><span>불안 · 우울 · 외로움 · 고립 · 스트레스 · 번아웃 · 위축 · 자존감 · 압박 · 막막 · 좌절 · 무기력 · 예민 · 소진 · 눈치 · 초조 · 두려움 · 방황 · 공허 · 상실 … (29개 단어)</span></div>
+  <p>903명 중 <b>554명</b>이 3점 이상. 점수 높은 40명을 직접 읽어 보니 문제가 보였어요.</p>
+  <div class="grid g2">
+    <div class="box prob"><b>쏠림</b><span>상위 10명 중 여자 7명, 대부분 20대 초반 무직 구직자</span></div>
+    <div class="box fix"><b>대응 · 성별 따로 줄 세우기</b><span>남·여 후보를 따로 정렬한 뒤 각각 5명씩</span></div>
+    <div class="box prob"><b>겹침</b><span>뷰티 전공 20대 여성 구직자가 3명 → 의견도 비슷할 것</span></div>
+    <div class="box fix"><b>대응 · 상황 묶음마다 1명</b><span>같은 상황이면 점수가 높아도 한 명만</span></div>
+    <div class="box prob"><b>단어 세기의 한계</b><span>‘취업 준비’만 많고 실제론 느긋한 성격인 사람도 있음</span></div>
+    <div class="box fix"><b>대응 · 직접 읽고 확인</b><span>소개 글에서 마음의 어려움이 실제로 드러나는 사람만</span></div>
+  </div>
+</section>
+
+<!-- 6 10명 -->
+<section>
+  <div class="step">② 10명 고르기 · 결과</div>
+  <h2>10명이 10가지 다른 상황을 대표하도록</h2>
   <table>
-    <tr><th>#</th><th>이름(가상)</th><th>성별·나이</th><th>상황</th><th>맡은 관점</th></tr>
-    <tr><td>1</td><td>배은혜</td><td>여 36</td><td>이혼, 한식 조리사, 자녀 양육</td><td>한부모 가장</td></tr>
+    <tr><th>#</th><th>이름(가상)</th><th>성별·나이</th><th>상황</th><th>맡은 관점 (이것만 봄)</th></tr>
+    <tr><td>1</td><td>김은아</td><td>여 32</td><td>지방행정 사무원, 형제 부양 가구주</td><td>가구주 직장인 압박</td></tr>
     <tr><td>2</td><td>김미르</td><td>여 27</td><td>청소년 지도사</td><td>돌봄 직종 소진</td></tr>
     <tr><td>3</td><td>유혜선</td><td>여 28</td><td>전화 상담원, 혼자 거주</td><td>감정노동 고립</td></tr>
     <tr><td>4</td><td>이혜지</td><td>여 23</td><td>졸업 후 무직, 완벽주의</td><td>첫 사회 진입 두려움</td></tr>
     <tr><td>5</td><td>백가은</td><td>여 23</td><td>기혼, 아이 양육</td><td>어린 엄마 육아 우울</td></tr>
     <tr><td>6</td><td>박병찬</td><td>남 29</td><td>장기 취업 준비, 혼자 거주</td><td>장기 취준 위축</td></tr>
     <tr><td>7</td><td>오덕환</td><td>남 19</td><td>고졸, 진로 미정</td><td>10대 끝 진로 막막</td></tr>
-    <tr><td>8</td><td>정종윤</td><td>남 38</td><td>경력 공백, 사회불안</td><td>30대 후반 재취업 불안</td></tr>
+    <tr><td>8</td><td>김준영</td><td>남 25</td><td>승합차 운전원, 불규칙 근무</td><td>교대·운전직 남성</td></tr>
     <tr><td>9</td><td>박상혁</td><td>남 24</td><td>중졸, 수동 포장원</td><td>저학력 현장 노동</td></tr>
     <tr><td>10</td><td>김다현</td><td>남 22</td><td>임용고시 준비</td><td>시험 수험생 무기력</td></tr>
   </table>
+  <p class="muted" style="font-size:15px">일하는 중 5명 · 준비 중 5명 / 나이 19·22·23·23·24·25·27·28·29·32세 / 혼자·부모·배우자·형제 거주 섞임</p>
 </section>
 
+<!-- 7 서브에이전트 설계 -->
 <section>
-  <div class="step">6단계 · 서브에이전트 설계</div>
-  <h2>각자에게 ‘맥락 카드’를 따로 줬어요</h2>
+  <div class="step">③ 반응 조사 · 방법</div>
+  <h2>1명 = 서브에이전트 1개, 서로의 답을 못 보게</h2>
   <div class="grid g2">
-    <div class="box"><b>카드에 들어간 것</b><span>① 너는 누구야 (가상 인물 정보)<br>② 네가 맡은 관점 — <b>이것만 봐 줘</b><br>③ 답하는 순서: 첫인상 → 참여 어려운 이유 → 이렇게 바뀌면 참여 → 점수(1~5)</span></div>
-    <div class="box"><b>겹침을 막는 규칙</b><span>· 한 사람 = 한 관점 (돈, 육아, 진로 등 남의 관점은 말하지 않기)<br>· 같은 답 형식으로 받아 비교하기 쉽게<br>· 카드 파일: <code>agents/01~10_이름.md</code></span></div>
+    <div class="box"><b>맥락 카드 (agents/01~10_이름.md)</b><span>① 너는 누구야 (가상 인물 정보)<br>② 네가 맡은 관점 — 이것만 봐 줘, 남의 관점은 말하지 마<br>③ 답 형식: 첫인상 → 참여 어려운 이유 → 이렇게 바뀌면 참여 → 점수(1~5)</span></div>
+    <div class="box"><b>겹침과 아부를 막는 규칙</b><span>· 각 에이전트는 <b>자기 카드 + 기획안</b>만 읽음<br>· 10개를 동시에 따로 실행 → 의견이 섞이지 않음<br>· “기획자 편을 들지 말고, 관심 없으면 없다고 솔직하게”</span></div>
   </div>
-  <p class="muted">이 카드로 10명에게 기획안을 동시에 보여주면, 10개의 서로 다른 시선에서 평가를 받을 수 있어요.</p>
+  <div class="box prob" style="margin-top:12px"><b>카드를 만들다 발견한 겹침</b><span>김은아와 김미르 카드에 둘 다 ‘퇴근 후 시간·비밀 보장’이 들어감 → <b>대응:</b> 김미르는 ‘돌보는 사람도 돌봄받아도 된다는 분위기·소진 예방·동료 모임’으로 바꿈</span></div>
 </section>
 
+<!-- 8 반응 정리 -->
 <section>
-  <div class="step">정리 · 한계와 다음 단계</div>
-  <h2>배운 점과 다음 할 일</h2>
+  <div class="step">③ 반응 조사 · v1 결과</div>
+  <h2>“쉬러 가는 곳인데, 입구가 검사와 신청서예요” — 평균 1.9점</h2>
   <div class="grid g2">
-    <div class="box"><b>한계</b><span>· 단어 세기는 참고용이에요. 최종 판단은 글을 읽고 했어요.<br>· 가상 인물이라 실제 대전 중구 청년과는 다를 수 있어요.<br>· 실제 직원·시민의 개인정보는 쓰지 않았어요.</span></div>
-    <div class="box"><b>다음 단계</b><span>① 기획안을 10명 서브에이전트에게 평가받기<br>② 나온 문제에 대응하기<br>③ 개선책과 대안을 기획안에 반영하기</span></div>
+    <div>
+      <div class="box"><span class="count">10명</span><b style="display:inline">실명 신청서·기록이 부담</b><span><br>이름·연락처·고민 내용 → 직장·가족·동네에 알려질까</span></div>
+      <div class="box" style="margin-top:8px"><span class="count">9명</span><b style="display:inline">8주 집단 · 자기소개가 부담</b><span><br>“아직도 취준생이라고 말해야 해서 싫어요”</span></div>
+      <div class="box" style="margin-top:8px"><span class="count">7명</span><b style="display:inline">평일 낮에만 열어서 못 감</b><span><br>일하는 5명 + 육아 + 수험생</span></div>
+      <div class="box" style="margin-top:8px"><span class="count">7명</span><b style="display:inline">입구 검사 = “문제 있는 사람” 도장</b></div>
+    </div>
+    <div>
+      <div class="quote">“하루 종일 말로 사람을 상대하다 퇴근했는데, 또 말을 해야 하는 곳이면 연장근무 같아요.” <small>— 유혜선, 전화 상담원</small></div>
+      <div class="quote">“아이 데리고 갈 수 있는지부터 봤는데, 그런 말이 하나도 없네요.” <small>— 백가은, 아이 양육</small></div>
+      <div class="quote">“배운 게 짧은 사람이 거기 가서 말솜씨로 뭘 나누라는 건가 싶어요.” <small>— 박상혁, 포장원 (1점)</small></div>
+      <div class="quote">“연계, 집단 프로그램 같은 말이 낯설고, 19세인 제가 와도 되는지 모르겠어요.” <small>— 오덕환, 19세</small></div>
+      <div class="quote">“신청서와 8주 약속이 먼저 보이면 무기력한 날의 저는 문턱에서 포기해요.” <small>— 김다현, 수험생</small></div>
+    </div>
   </div>
-  <p class="muted">과정 파일: <code>scripts/</code>(검색·점수·선정 코드) · <code>data/selected_10.json</code> · <code>agents/</code></p>
+  <p class="warn">⚠ AI가 지어낸 가설 반응이에요.</p>
+</section>
+
+<!-- 9 대응 -->
+<section>
+  <div class="step">④ 대응</div>
+  <h2>반응마다 받아들임 · 보완 · 받아들이지 않음</h2>
+  <table>
+    <tr><th>반응</th><th>대응</th><th>어떻게</th></tr>
+    <tr><td>실명 신청서가 부담 (10명)</td><td><span class="tag ok">받아들임</span></td><td>닉네임 + 연락받을 방법만, 고민 내용 칸 삭제. 이용 사실은 누구에게도 알리지 않음</td></tr>
+    <tr><td>8주 집단·자기소개 (9명)</td><td><span class="tag ok">받아들임</span></td><td>8주 과정 폐지 → 한 번씩 골라 듣는 모임, 말 안 하고 듣기만 해도 됨</td></tr>
+    <tr><td>평일 낮만 운영 (7명)</td><td><span class="tag ok">받아들임</span></td><td>화~금 13~21시, 토 10~17시 (월 휴관)</td></tr>
+    <tr><td>입구 검사 낙인 (7명)</td><td><span class="tag ok">받아들임</span></td><td>검사는 원하는 사람만. 첫 방문은 차 한 잔</td></tr>
+    <tr><td>‘마음 건강’ 이름 부담 (3명)</td><td><span class="tag ok">받아들임</span></td><td>「청년 쉼표 라운지」, 슬로건 “아무것도 안 해도 괜찮아요”</td></tr>
+    <tr><td>말 안 하는 상담 방식 (3명)</td><td><span class="tag mid">보완</span></td><td>카카오 채팅 상담 화·목 19~21시 + 조용한 구역 분리</td></tr>
+    <tr><td>취업·진로와 연결 (2명)</td><td><span class="tag mid">보완</span></td><td>청년센터 취업·진로 프로그램 연결 카드, 진로 첫걸음 모임</td></tr>
+    <tr><td>어려운 말, 19세 가능 여부</td><td><span class="tag mid">보완</span></td><td>쉬운 말 한 장 안내문, “만 19세 이상은 본인만 신청하면 돼요”</td></tr>
+    <tr><td>아이 상시 돌봄 요청</td><td><span class="tag no">받아들이지 않음</span></td><td>예산·인력·안전 책임 문제 → 대신 토요일 오전 ‘아이와 함께’ 시간</td></tr>
+    <tr><td>완전 익명·연락처 없이</td><td><span class="tag no">받아들이지 않음</span></td><td>생명·안전 위기 때 도울 방법이 없어짐 → 최소 연락 방법만 받고, 그 이유를 첫 안내에 미리 알림</td></tr>
+  </table>
+</section>
+
+<!-- 10 v2 -->
+<section>
+  <div class="step">⑤ 고친 기획 v2</div>
+  <h2>「청년 쉼표 라운지」 — “아무것도 안 해도 괜찮아요”</h2>
+  <table>
+    <tr><th style="width:18%"></th><th style="width:38%">v1 (처음)</th><th>v2 (고친 뒤)</th></tr>
+    <tr><td><b>이름</b></td><td>마음 건강 라운지</td><td>청년 쉼표 라운지</td></tr>
+    <tr><td><b>시간</b></td><td>평일 10~18시</td><td>화~금 13~21시, 토 10~17시</td></tr>
+    <tr><td><b>첫 방문</b></td><td>태블릿 자가진단 10문항</td><td>검사·신청서 없이 차 한 잔. 조용한 구역 / 모임 구역 분리</td></tr>
+    <tr><td><b>상담 신청</b></td><td>이름·연락처·고민 내용</td><td>QR·문자로 닉네임 + 연락 방법만</td></tr>
+    <tr><td><b>상담 방식</b></td><td>대면 1:1, 화·목 오후</td><td>대면 30분(당일 예약·변경) + 카카오 채팅(화·목 저녁)</td></tr>
+    <tr><td><b>모임</b></td><td>8주 집단, 자기소개 중심</td><td>1회 골라 듣기: 돌봄직 동료 · 퇴근 모임 · 오늘 분량 정하기 · 진로 첫걸음</td></tr>
+    <tr><td><b>새로 생김</b></td><td>—</td><td>토요일 아이 동반 시간, 취업·진로 연결 카드, 쉬운 안내문</td></tr>
+    <tr><td><b>홍보</b></td><td>구청 누리집, 인스타그램</td><td>인스타그램·당근, 편의점·세탁소·버스정류장 포스터</td></tr>
+    <tr><td><b>성과 지표</b></td><td>월 이용자 150명, 상담 연계 30건</td><td>재방문율 30% · 저녁·토요일 이용 50% · 원하는 메뉴 이용 20% (이용자에게 묻지 않고 운영팀만 봄)</td></tr>
+  </table>
+</section>
+
+<!-- 11 재조사 -->
+<section>
+  <div class="step">⑥ 재조사 ⭐ · 같은 10명에게 v2를 다시</div>
+  <h2>참여 의향 평균 1.9 → 3.4점</h2>
+  <div class="grid g2">
+    <div>
+      <div class="bar"><span>김은아</span><div class="track"><div class="b1" style="width:40%"></div><div class="b2" style="width:80%"></div></div><span>2→4</span></div>
+      <div class="bar"><span>김미르</span><div class="track"><div class="b1" style="width:40%"></div><div class="b2" style="width:80%"></div></div><span>2→4</span></div>
+      <div class="bar"><span>유혜선</span><div class="track"><div class="b1" style="width:40%"></div><div class="b2" style="width:80%"></div></div><span>2→4</span></div>
+      <div class="bar"><span>이혜지</span><div class="track"><div class="b1" style="width:40%"></div><div class="b2" style="width:70%"></div></div><span>2→3.5</span></div>
+      <div class="bar"><span>김다현</span><div class="track"><div class="b1" style="width:40%"></div><div class="b2" style="width:70%"></div></div><span>2→3.5</span></div>
+      <div class="bar"><span>백가은</span><div class="track"><div class="b1" style="width:40%"></div><div class="b2" style="width:60%"></div></div><span>2→3</span></div>
+      <div class="bar"><span>박병찬</span><div class="track"><div class="b1" style="width:40%"></div><div class="b2" style="width:60%"></div></div><span>2→3</span></div>
+      <div class="bar"><span>오덕환</span><div class="track"><div class="b1" style="width:40%"></div><div class="b2" style="width:60%"></div></div><span>2→3</span></div>
+      <div class="bar"><span>김준영</span><div class="track"><div class="b1" style="width:40%"></div><div class="b2" style="width:60%"></div></div><span>2→3</span></div>
+      <div class="bar"><span>박상혁</span><div class="track"><div class="b1" style="width:20%"></div><div class="b2" style="width:60%"></div></div><span>1→3</span></div>
+      <p class="muted" style="font-size:13.5px">회색 = v1 · 초록 = v2 (5점 만점)</p>
+    </div>
+    <div>
+      <div class="quote">“‘아무것도 안 해도 괜찮아요’라는 말, 솔직히 저한테 제일 필요했어요.” <small>— 김은아 (4점)</small></div>
+      <div class="quote">“말 안 하고 닉네임만으로 들어갈 수 있다는 게 숨통이 트여요.” <small>— 유혜선 (4점)</small></div>
+      <div class="quote">“검사랑 신청서 없이 차 한 잔 해도 된다니 편하네요.” <small>— 박상혁 (1→3점, 가장 크게 오름)</small></div>
+      <div class="box" style="margin-top:10px"><b>아무도 5점은 주지 않았어요</b><span>모두 “좋아졌지만 아직 ○○가 걸린다”고 답함 → 다음 장</span></div>
+    </div>
+  </div>
+  <p class="warn">⚠ AI가 지어낸 가설 점수예요. 실제 효과는 시범 운영에서 확인해야 해요.</p>
+</section>
+
+<!-- 12 남은 걱정 → v3 -->
+<section>
+  <div class="step">⑥ 재조사 · 아직 남은 걱정 → 다음에 고칠 것</div>
+  <h2>재조사에서 새로 나온 걱정</h2>
+  <table>
+    <tr><th>남은 걱정</th><th>누가</th><th>다음에 고칠 것 (v3 아이디어)</th></tr>
+    <tr><td>‘위기 시 보호자 연락’ 문장이 무서움</td><td>오덕환 · 박병찬</td><td>“생명이 위험한 때만, 먼저 본인과 상의한 뒤”처럼 기준을 쉬운 말로</td></tr>
+    <tr><td>채팅 상담이 주 2회뿐</td><td>유혜선 · 김준영 · 김은아</td><td>채팅 상담 요일 늘리기, 안 되면 남겨 두면 다음 날 답장</td></tr>
+    <tr><td>문 앞 첫 1분이 안 그려짐</td><td>이혜지</td><td>“첫 방문 이렇게 흘러가요” 그림 안내, 아무 말 안 해도 되는 입장</td></tr>
+    <tr><td>동네에서 아는 사람과 마주칠까</td><td>김은아 · 김준영</td><td>입구와 상담실 동선 분리, 상담실은 다른 문</td></tr>
+    <tr><td>아이 동반이 토요일 오전뿐 · 가족에게 문자 보일까</td><td>백가은</td><td>평일 저녁 1회 추가, 문자에 ‘상담’ 단어 안 쓰기</td></tr>
+    <tr><td>모임 시간 없음 · ‘무기력 모임’ 이름 낙인</td><td>박상혁 · 김다현</td><td>모임 시간표 공개, 이름을 ‘오늘 할 만큼 정하기’로</td></tr>
+    <tr><td>취업 연결이 카드 한 장 · 진행자 전문성</td><td>박병찬 · 김미르</td><td>담당자 이름과 연결 절차 공개, 진행자 자격 안내</td></tr>
+  </table>
+</section>
+
+<!-- 13 정리 -->
+<section>
+  <div class="step">정리</div>
+  <h2>가장 크게 바뀐 점과 배운 점</h2>
+  <div class="box fix" style="margin-bottom:12px"><b>가장 크게 바뀐 점 한 줄</b><span style="font-size:17px;color:var(--ink)">“상담받으러 오는 곳”에서 <b>“그냥 쉬러 들렀다가, 원할 때만 상담으로 이어지는 곳”</b>으로 — 입구의 검사·실명 신청서·8주 약속을 없애고 저녁·토요일에 열었어요.</span></div>
+  <div class="grid g2">
+    <div class="box"><b>배운 점</b><span>· 마음이 지친 청년에게는 프로그램 내용보다 <b>입구의 문턱</b>이 먼저예요.<br>· 10명의 관점을 겹치지 않게 나누니, 한 번에 10가지 다른 문제가 보였어요.<br>· 다시 물어보니 “고쳤다”와 “통했다”는 달랐어요.</span></div>
+    <div class="box"><b>한계</b><span>· 가상 인물과 AI 가설 반응이에요. 실제 청년 인터뷰로 꼭 확인해야 해요.<br>· 단어 세기 점수는 참고용, 최종 선택은 직접 읽고 했어요.<br>· 예산·공간 크기·상담 인력은 아직 반영하지 않았어요.</span></div>
+  </div>
+  <p class="muted" style="font-size:14px;margin-top:14px">과정 파일 전체: github.com/sk88116140-dotcom/persona-selection (scripts · agents · 기획안 v1·v2 · interviews)</p>
 </section>
 
 </div>
