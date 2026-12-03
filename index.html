@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>가상 시민 10명 추천 과정 · 대전 중구 청년 심리상담</title>
+<style>
+  :root{--bg:#f7f6f2;--ink:#1f2328;--muted:#5b616b;--line:#dcd9d0;--accent:#2f6f5e;--accent2:#b5562f;--card:#fff}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif}
+  .deck{height:100%;display:flex;align-items:center;justify-content:center}
+  section{display:none;width:min(1100px,94vw);min-height:min(640px,86vh);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:48px 56px;position:relative}
+  section.on{display:block}
+  .step{color:var(--accent);font-weight:700;letter-spacing:.04em;font-size:15px;margin-bottom:6px}
+  h1{font-size:40px;margin:0 0 14px;line-height:1.25}
+  h2{font-size:30px;margin:0 0 22px}
+  p,li{font-size:19px;line-height:1.65}
+  .muted{color:var(--muted)}
+  .grid{display:grid;gap:16px}
+  .g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}
+  .box{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:#fbfaf7}
+  .box b{display:block;font-size:17px;margin-bottom:4px}
+  .box span{font-size:16px;color:var(--muted);line-height:1.5}
+  .big{font-size:44px;font-weight:800;color:var(--accent)}
+  .funnel div{border-radius:8px;color:#fff;padding:12px 18px;margin:8px auto;font-size:18px;display:flex;justify-content:space-between}
+  .prob{border-left:5px solid var(--accent2)}.fix{border-left:5px solid var(--accent)}
+  table{width:100%;border-collapse:collapse;font-size:15.5px}
+  th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+  th{color:var(--muted);font-weight:600}
+  code{background:#efede6;padding:1px 6px;border-radius:4px;font-size:.9em}
+  .nav{position:fixed;bottom:16px;right:20px;font-size:14px;color:var(--muted);display:flex;gap:8px;align-items:center}
+  .nav button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;font-size:15px;cursor:pointer}
+  .foot{position:absolute;bottom:18px;left:56px;font-size:13px;color:var(--muted)}
+  @media print{section{display:block;page-break-after:always}.nav{display:none}}
+</style>
+</head>
+<body>
+<div class="deck">
+
+<section class="on">
+  <div class="step">AI 클로드 프로 4회차 과제</div>
+  <h1>심리상담이 필요한<br>대전 중구 청년 가상 시민 10명,<br>어떻게 골랐나</h1>
+  <p class="muted">결과보다 <b>과정</b>을 보여드려요: 데이터 파악 → 걸러내기 → 점수 매기기 → 문제 발견과 대응 → 겹침 없애기 → 서브에이전트 설계</p>
+  <p class="muted">자료: NVIDIA Nemotron-Personas-Korea (CC BY 4.0) · 모든 인물은 AI가 만든 <b>가상 인물</b>이에요.</p>
+  <div class="foot">← → 키 또는 아래 버튼으로 넘겨 보세요</div>
+</section>
+
+<section>
+  <div class="step">0단계 · 무엇을 해야 하나</div>
+  <h2>강사님이 주신 조건 5가지</h2>
+  <div class="grid g2">
+    <div class="box"><b>① 지역</b><span>대전광역시 중구에 사는 사람</span></div>
+    <div class="box"><b>② 나이</b><span>청년: 19세 이상 ~ 39세 이하</span></div>
+    <div class="box"><b>③ 성별</b><span>남자 5명 · 여자 5명 (같은 비율)</span></div>
+    <div class="box"><b>④ 대상</b><span>심리상담이 필요해 보이는 청년 위주</span></div>
+    <div class="box" style="grid-column:1/3"><b>⑤ 쓰임</b><span>10명 각각을 서브에이전트(따로 일하는 AI 도우미)로 써서 기획안을 평가 → <b>서로 맥락이 겹치지 않게</b></span></div>
+  </div>
+</section>
+
+<section>
+  <div class="step">1단계 · 데이터 파악</div>
+  <h2>먼저 자료가 어떻게 생겼는지 봤어요</h2>
+  <div class="grid g3">
+    <div class="box"><div class="big">100만</div><span>명의 한국인 가상 인물</span></div>
+    <div class="box"><div class="big">26</div><span>개 항목 (나이, 성별, 지역, 직업, 가족, 성격·고민 이야기 등)</span></div>
+    <div class="box"><div class="big">252</div><span>개 시·군·구 (형식: <code>대전-중구</code>)</span></div>
+  </div>
+  <p>알게 된 점: 지역·나이·성별은 <b>칸으로 딱 나뉘어</b> 있어 바로 걸러낼 수 있지만, “심리상담이 필요한지”는 <b>칸이 없고 글(이야기) 속에만</b> 있어요. → 따로 찾는 방법이 필요했어요.</p>
+</section>
+
+<section>
+  <div class="step">2단계 · 조건으로 걸러내기</div>
+  <h2>100만 명 → 1,168명</h2>
+  <div class="funnel">
+    <div style="width:100%;background:#7a8b85"><span>전체 가상 인물</span><span>1,000,000명</span></div>
+    <div style="width:80%;background:#5b7f74"><span>지역 = 대전-중구 · 나이 19~39세</span><span>1,168명</span></div>
+    <div style="width:60%;background:#2f6f5e"><span>남자 602 · 여자 566</span><span>성비 거의 같음</span></div>
+  </div>
+  <p class="muted">방법: Hugging Face 데이터 검색 기능(<code>scripts/fetch.py</code>)으로 조건에 맞는 사람만 받아왔어요.</p>
+  <div class="box prob"><b>⚠ 처음 부딪힌 문제</b><span>한글 지역 이름으로 검색하니 결과가 0명! → 원인: 명령창에서 한글이 깨져서 전달됨. <b>대응:</b> 파이썬으로 주소를 제대로 바꿔 보내니 해결.</span></div>
+</section>
+
+<section>
+  <div class="step">3단계 · 심리상담 필요 신호 점수</div>
+  <h2>이야기 속 ‘마음 신호’ 단어를 세었어요</h2>
+  <p>인물 소개 글 전체에서 아래 단어가 몇 번 나오는지 세어 <b>점수</b>를 매겼어요.</p>
+  <div class="box"><span>불안 · 우울 · 외로움 · 고립 · 스트레스 · 번아웃 · 지침 · 위축 · 자존감 · 걱정 · 압박 · 막막 · 좌절 · 혼자 · 무기력 · 예민 · 소진 · 눈치 · 답답 · 초조 · 부담 · 두려움 · 방황 · 공허 · 상실 · 갈등 · 취업 준비 · 공백 (29개)</span></div>
+  <div class="grid g3" style="margin-top:16px">
+    <div class="box"><div class="big">707</div><span>명이 3점 이상</span></div>
+    <div class="box"><div class="big">15</div><span>점이 최고 점수</span></div>
+    <div class="box"><div class="big">40</div><span>명을 1차 후보로 읽어 봄</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="step">4단계 · 평가 → 문제 발견 → 대응</div>
+  <h2>점수 순서대로만 뽑으면 생기는 문제</h2>
+  <div class="grid g2">
+    <div class="box prob"><b>문제 1 · 한쪽으로 쏠림</b><span>상위 10명 중 여자 7명, 대부분 ‘20대 초반 무직 취업준비생’</span></div>
+    <div class="box fix"><b>대응 1 · 성별 따로 뽑기</b><span>남자 후보, 여자 후보를 따로 줄 세운 뒤 각각 5명씩</span></div>
+    <div class="box prob"><b>문제 2 · 비슷한 사람끼리 겹침</b><span>뷰티 전공 20대 여성 구직자가 3명 → 의견도 비슷하게 나올 것</span></div>
+    <div class="box fix"><b>대응 2 · ‘상황 묶음’으로 나누기</b><span>같은 상황 묶음에서는 점수가 높아도 <b>1명만</b></span></div>
+    <div class="box prob"><b>문제 3 · 단어 세기의 한계</b><span>단어가 많다고 꼭 상담이 필요한 건 아님 (예: 느긋한 성격인데 ‘취업 준비’만 많이 나옴)</span></div>
+    <div class="box fix"><b>대응 3 · 직접 읽고 확인</b><span>후보 40명의 소개 글을 읽고 실제로 마음의 어려움이 드러나는 사람만 남김</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="step">5단계 · 겹치지 않게 (개선책)</div>
+  <h2>10명이 10개의 다른 상황을 대표하도록</h2>
+  <p class="muted">두 가지 기준으로 칸을 나눴어요: <b>일 상태</b>(일하는 중 / 준비 중) × <b>삶의 단계</b>(10대 끝 ~ 30대 후반, 육아 여부)</p>
+  <table>
+    <tr><th></th><th>여자</th><th>남자</th></tr>
+    <tr><td><b>일하는 중</b></td><td>돌봄 직종 소진 (27) · 감정노동 고립 (28) · 한부모 가장 (36)</td><td>저학력 현장 노동 (24)</td></tr>
+    <tr><td><b>준비 중</b></td><td>첫 사회 진입 두려움 (23) · 어린 엄마 육아 우울 (23)</td><td>10대 끝 진로 막막 (19) · 시험 수험생 무기력 (22) · 장기 취준 위축 (29) · 30대 후반 재취업 불안 (38)</td></tr>
+  </table>
+  <p>나이도 <b>19 · 22 · 23 · 23 · 24 · 27 · 28 · 29 · 36 · 38세</b>로 고르게 퍼졌어요.</p>
+</section>
+
+<section>
+  <div class="step">결과</div>
+  <h2>추천한 가상 시민 10명</h2>
+  <table>
+    <tr><th>#</th><th>이름(가상)</th><th>성별·나이</th><th>상황</th><th>맡은 관점</th></tr>
+    <tr><td>1</td><td>배은혜</td><td>여 36</td><td>이혼, 한식 조리사, 자녀 양육</td><td>한부모 가장</td></tr>
+    <tr><td>2</td><td>김미르</td><td>여 27</td><td>청소년 지도사</td><td>돌봄 직종 소진</td></tr>
+    <tr><td>3</td><td>유혜선</td><td>여 28</td><td>전화 상담원, 혼자 거주</td><td>감정노동 고립</td></tr>
+    <tr><td>4</td><td>이혜지</td><td>여 23</td><td>졸업 후 무직, 완벽주의</td><td>첫 사회 진입 두려움</td></tr>
+    <tr><td>5</td><td>백가은</td><td>여 23</td><td>기혼, 아이 양육</td><td>어린 엄마 육아 우울</td></tr>
+    <tr><td>6</td><td>박병찬</td><td>남 29</td><td>장기 취업 준비, 혼자 거주</td><td>장기 취준 위축</td></tr>
+    <tr><td>7</td><td>오덕환</td><td>남 19</td><td>고졸, 진로 미정</td><td>10대 끝 진로 막막</td></tr>
+    <tr><td>8</td><td>정종윤</td><td>남 38</td><td>경력 공백, 사회불안</td><td>30대 후반 재취업 불안</td></tr>
+    <tr><td>9</td><td>박상혁</td><td>남 24</td><td>중졸, 수동 포장원</td><td>저학력 현장 노동</td></tr>
+    <tr><td>10</td><td>김다현</td><td>남 22</td><td>임용고시 준비</td><td>시험 수험생 무기력</td></tr>
+  </table>
+</section>
+
+<section>
+  <div class="step">6단계 · 서브에이전트 설계</div>
+  <h2>각자에게 ‘맥락 카드’를 따로 줬어요</h2>
+  <div class="grid g2">
+    <div class="box"><b>카드에 들어간 것</b><span>① 너는 누구야 (가상 인물 정보)<br>② 네가 맡은 관점 — <b>이것만 봐 줘</b><br>③ 답하는 순서: 첫인상 → 참여 어려운 이유 → 이렇게 바뀌면 참여 → 점수(1~5)</span></div>
+    <div class="box"><b>겹침을 막는 규칙</b><span>· 한 사람 = 한 관점 (돈, 육아, 진로 등 남의 관점은 말하지 않기)<br>· 같은 답 형식으로 받아 비교하기 쉽게<br>· 카드 파일: <code>agents/01~10_이름.md</code></span></div>
+  </div>
+  <p class="muted">이 카드로 10명에게 기획안을 동시에 보여주면, 10개의 서로 다른 시선에서 평가를 받을 수 있어요.</p>
+</section>
+
+<section>
+  <div class="step">정리 · 한계와 다음 단계</div>
+  <h2>배운 점과 다음 할 일</h2>
+  <div class="grid g2">
+    <div class="box"><b>한계</b><span>· 단어 세기는 참고용이에요. 최종 판단은 글을 읽고 했어요.<br>· 가상 인물이라 실제 대전 중구 청년과는 다를 수 있어요.<br>· 실제 직원·시민의 개인정보는 쓰지 않았어요.</span></div>
+    <div class="box"><b>다음 단계</b><span>① 기획안을 10명 서브에이전트에게 평가받기<br>② 나온 문제에 대응하기<br>③ 개선책과 대안을 기획안에 반영하기</span></div>
+  </div>
+  <p class="muted">과정 파일: <code>scripts/</code>(검색·점수·선정 코드) · <code>data/selected_10.json</code> · <code>agents/</code></p>
+</section>
+
+</div>
+<div class="nav"><button onclick="go(-1)">← 이전</button><span id="pg"></span><button onclick="go(1)">다음 →</button></div>
+<script>
+  const s=[...document.querySelectorAll('section')];let i=0;
+  function show(){s.forEach((e,k)=>e.classList.toggle('on',k===i));document.getElementById('pg').textContent=(i+1)+' / '+s.length}
+  function go(d){i=Math.max(0,Math.min(s.length-1,i+d));show()}
+  addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')go(1);if(e.key==='ArrowLeft')go(-1)});
+  show();
+</script>
+</body>
+</html>
